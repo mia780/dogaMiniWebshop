@@ -1,0 +1,75 @@
+﻿<Window x:Class="MiniWebshopDoga.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MiniWebshopDoga"
+        mc:Ignorable="d"
+        Title="MiniWebshop" Height="600" Width="1050">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions >
+            <ColumnDefinition Width="2*"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
+            <Label Content="Kategória" Margin="10"></Label>
+            <ComboBox Name="cbx_kategoriaFelul" Margin="10" Width="108"></ComboBox>
+            <CheckBox Name="chx_csakRaktaron" Content="Csak raktáron" Margin="10" VerticalAlignment="Center" ></CheckBox>
+            <Button Name="btn_frissites" Content="Frissités" Margin="10" Width="78" Click="btn_frissites_Click"></Button>
+            <Button Name="btn_szures" Content="Szűrés alkalmazása" Margin="10" Click="btn_szures_Click" ></Button>
+
+        </StackPanel>
+        <GroupBox Grid.Column="0" Grid.Row="1">
+            <StackPanel>
+                <Label Content="Termékek" FontSize="15" FontWeight="DemiBold" />
+                <DataGrid x:Name="ProductsGrid"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              SelectionUnit="FullRow"
+                            Margin="10 5"
+                            Height="450" SelectionChanged="ProductsGrid_SelectionChanged">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Id" Binding="{Binding id}" Width="60"/>
+                        <DataGridTextColumn Header="Név" Binding="{Binding name}" Width="*"/>
+                        <DataGridTextColumn Header="Ár" Binding="{Binding price}" Width="120"/>
+                        <DataGridTextColumn Header="Kategória" Binding="{Binding category}" Width="140"/>
+                        <DataGridCheckBoxColumn Header="Raktáron" Binding="{Binding inStock}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+         </GroupBox>
+        <GroupBox Grid.Column="1" Grid.Row="1" Height="auto">
+            <StackPanel>
+                <Label Content="Szerkesztő" FontSize="15" FontWeight="DemiBold" />
+                <Label Content="Név"  />
+                <TextBox Name="tbx_nev"/>
+                <Label Content="Ár" />
+                <TextBox Name="tbx_ar"/>
+                <Label Content="Kategória"/>
+                <ComboBox Name="cbx_kategoriaJobb"/>
+                <CheckBox Name="chx_raktaron" Content="Raktáron" Margin="10" VerticalAlignment="Center" ></CheckBox>
+
+                <Separator></Separator>
+                <Button Name="btn_hozzaad" Content="Új hozzáadása" Margin="10" Click="btn_hozzaad_Click" ></Button>
+                <Button Name="btn_modoitas" Content="Módosítás mentése" Margin="10" Click="btn_modositas_Click" ></Button>
+                <Button Name="btn_torles" Content="Törlés" Margin="10" Click="btn_torles_Click" ></Button>
+                    
+
+            </StackPanel> 
+         
+
+        </GroupBox>
+      
+
+
+
+
+    </Grid>
+</Window>
